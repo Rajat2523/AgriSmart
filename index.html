@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AgriSmart — Precision Agriculture & Farmer Advisory Platform</title>
+  <meta name="description" content="Modern Smart Farming Platform: Kisan Drone pesticide spraying, hyperlocal agro-weather, real-time NPK soil testing, automated irrigation advice, and AI crop disease detection.">
+  <meta name="theme-color" content="#047857">
+  
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Phase 7: Dynamic Offline Network Status Banner -->
+    <div class="offline-status-bar" id="offlineStatusBar" style="display: none;" role="alert">
+      <div class="offline-banner-content">
+        <span class="pulse-offline-dot">●</span>
+        <span style="font-weight: 800;" data-i18n="offlineBannerTitle">📡 Offline Mode Active:</span>
+        <span data-i18n="offlineBannerDesc">Showing cached farm telemetry and catalog.</span>
+      </div>
+    </div>
+
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+      <a href="#" class="header-brand" data-nav-view="home" id="navBrandLogo">
+        <div class="brand-icon-wrapper">
+          <span>🌾</span>
+        </div>
+        <div>
+          <div class="brand-title" data-i18n="appName">AgriSmart</div>
+          <div class="brand-tagline" data-i18n="appTagline">Precision Farming & Advisory</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <!-- Interactive Tour Guide Shortcut (Phase 7) -->
+        <button type="button" class="btn btn-sm btn-secondary tour-trigger-btn" id="headerTourBtn" style="padding: 6px 10px; font-size: 0.8rem; font-weight: 700;" title="Farm Tour & Guide">
+          <span>💡</span>
+          <span class="desktop-only" data-i18n="headerTourTooltip">Tour</span>
+        </button>
+
+        <!-- Order History Shortcut -->
+        <button type="button" class="btn btn-sm btn-secondary" id="headerOrdersBtn" style="padding: 6px 10px; font-size: 0.8rem; font-weight: 700;" title="Order & Spraying History">
+          <span>📦</span>
+          <span class="desktop-only" data-i18n="bookings">Orders</span>
+        </button>
+
+        <!-- Shopping Cart Shortcut -->
+        <button type="button" class="btn btn-sm btn-primary" id="headerCartBtn" style="padding: 6px 12px; font-size: 0.82rem; font-weight: 800; display: flex; align-items: center; gap: 6px;" title="View Shopping Cart">
+          <span>🛒</span>
+          <span id="headerCartCount" style="background: #ef4444; color: white; padding: 1px 6px; border-radius: 999px; font-size: 0.72rem;">0</span>
+        </button>
+
+        <!-- Language Switcher Pill -->
+        <button type="button" class="lang-selector-pill" id="langSelectBtn" aria-label="Change Language">
+          <span id="currentLangLabel">🇬🇧 English</span>
+          <span style="font-size: 0.75rem;">▼</span>
+        </button>
+
+        <!-- User Profile / Login Pill -->
+        <button type="button" class="user-btn" id="headerUserBtn" aria-label="User Account">
+          <div class="avatar-circle" id="headerAvatar">R</div>
+          <span id="headerFarmerName" style="max-width: 100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Ramesh Patel</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container Body -->
+    <main class="main-content">
+      
+      <!-- =======================================================
+           VIEW 1: HOME DASHBOARD SCREEN
+           ======================================================= -->
+      <section id="view-home" class="view-screen active">
+        
+        <!-- Hero Farm Overview Card -->
+        <div class="hero-card">
+          <div class="hero-greeting" data-i18n="welcomeBack">Welcome back,</div>
+          <h1 class="hero-farmer-name" id="heroFarmerName">Ramesh Patel</h1>
+          <div class="hero-location-badge">
+            <span>📍</span>
+            <span id="heroLocationText">Ludhiana, Punjab</span>
+          </div>
+
+          <div style="font-size: 0.78rem; color: var(--primary-200); font-weight: 600;" data-i18n="activeCrops">Active Crops:</div>
+          <div class="hero-crops-summary" id="heroCropsSummary">
+            <!-- Dynamic crop pills inserted by app.js -->
+          </div>
+
+          <!-- Live Quick Sensor Strip -->
+          <div class="quick-stats-grid">
+            <div class="stat-item">
+              <span class="stat-label" data-i18n="temp">Weather</span>
+              <span class="stat-value" id="heroStatWeather">28°C Partly Cloudy</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label" data-i18n="currentMoisture">Soil Moisture</span>
+              <span class="stat-value" id="heroStatMoisture">42% (Optimal)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Soil Health</span>
+              <span class="stat-value" id="heroStatHealth">84 / 100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Action Cards Section -->
+        <div class="cards-section-header">
+          <div>
+            <h2 class="section-title" data-i18n="quickActions">Farm Services & Tools</h2>
+            <p class="section-subtitle" data-i18n="quickActionsDesc">Access IoT telemetry, drone spraying, and AI crop diagnostics</p>
+          </div>
+        </div>
+
+        <div class="action-cards-grid">
+          
+          <!-- CARD 1: Book Pesticide / Drone Spraying -->
+          <article class="feature-card card-pesticide" id="card-pesticide" role="button" tabindex="0">
+            <div>
+              <div class="card-top">
+                <div class="card-icon-bubble">🚁</div>
+                <span class="card-badge" data-i18n="cardPesticideBadge">Drone Fleet Ready</span>
+              </div>
+              <h3 class="card-title" data-i18n="cardPesticideTitle">Book Pesticide Spray</h3>
+              <p class="card-desc" data-i18n="cardPesticideDesc">High-precision Kisan Drone & tractor boom spraying by certified pilots</p>
+              
+              <div class="card-live-preview">
+                <div class="preview-row">
+                  <span class="preview-label">Live Fleet:</span>
+                  <span class="preview-value" style="color: #047857;">8 Drones in your Tehsil</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-cta">
+              <span data-i18n="cardPesticideCta">Book Spray Slot</span>
+              <span class="cta-arrow">➔</span>
+            </div>
+          </article>
+
+          <!-- CARD 2: Weather & Spray Advisory -->
+          <article class="feature-card card-weather" id="card-weather" role="button" tabindex="0">
+            <div>
+              <div class="card-top">
+                <div class="card-icon-bubble">☀️</div>
+                <span class="card-badge" data-i18n="cardWeatherBadge">Optimal Spray Window</span>
+              </div>
+              <h3 class="card-title" data-i18n="cardWeatherTitle">Weather & Spray Advisory</h3>
+              <p class="card-desc" data-i18n="cardWeatherDesc">Hyperlocal forecast, rain radar, and real-time safe spraying windows</p>
+
+              <div class="card-live-preview">
+                <div class="preview-row">
+                  <span class="preview-label">Live Conditions:</span>
+                  <span class="preview-value">28°C • Wind 7 km/h</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-cta">
+              <span data-i18n="cardWeatherCta">Check Agro Forecast</span>
+              <span class="cta-arrow">➔</span>
+            </div>
+          </article>
+
+          <!-- CARD 3: Soil Check & NPK -->
+          <article class="feature-card card-soil" id="card-soil" role="button" tabindex="0">
+            <div>
+              <div class="card-top">
+                <div class="card-icon-bubble">🧪</div>
+                <span class="card-badge" data-i18n="cardSoilBadge">Health Card Updated</span>
+              </div>
+              <h3 class="card-title" data-i18n="cardSoilTitle">Soil Check & NPK</h3>
+              <p class="card-desc" data-i18n="cardSoilDesc">Real-time soil nutrient levels, pH balance, and organic carbon health</p>
+
+              <div class="card-live-preview">
+                <div class="preview-row">
+                  <span class="preview-label">NPK & pH:</span>
+                  <span class="preview-value">240:18:180 • pH 6.8</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-cta">
+              <span data-i18n="cardSoilCta">View Soil Report</span>
+              <span class="cta-arrow">➔</span>
+            </div>
+          </article>
+
+          <!-- CARD 4: Irrigation Advice -->
+          <article class="feature-card card-irrigation" id="card-irrigation" role="button" tabindex="0">
+            <div>
+              <div class="card-top">
+                <div class="card-icon-bubble">💧</div>
+                <span class="card-badge" data-i18n="cardIrrigationBadge">Next Cycle in 14h</span>
+              </div>
+              <h3 class="card-title" data-i18n="cardIrrigationTitle">Irrigation Advice</h3>
+              <p class="card-desc" data-i18n="cardIrrigationDesc">Smart water budgeting, soil moisture sensors, and pump scheduling</p>
+
+              <div class="card-live-preview">
+                <div class="preview-row">
+                  <span class="preview-label">Root Moisture:</span>
+                  <span class="preview-value" style="color: #0284c7;">42% (Optimal)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-cta">
+              <span data-i18n="cardIrrigationCta">View Irrigation Plan</span>
+              <span class="cta-arrow">➔</span>
+            </div>
+          </article>
+
+          <!-- CARD 5: Detect Crop Disease -->
+          <article class="feature-card card-disease" id="card-disease" role="button" tabindex="0">
+            <div>
+              <div class="card-top">
+                <div class="card-icon-bubble">🔍</div>
+                <span class="card-badge" data-i18n="cardDiseaseBadge">AI Diagnostics</span>
+              </div>
+              <h3 class="card-title" data-i18n="cardDiseaseTitle">Detect Crop Disease</h3>
+              <p class="card-desc" data-i18n="cardDiseaseDesc">AI plant pathology scanner — instant diagnosis from leaf photographs</p>
+
+              <div class="card-live-preview">
+                <div class="preview-row">
+                  <span class="preview-label">AI Ready:</span>
+                  <span class="preview-value" style="color: #7c3aed;">Wheat, Rice, Cotton, Tomato</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-cta">
+              <span data-i18n="cardDiseaseCta">Scan Leaf Image</span>
+              <span class="cta-arrow">➔</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- =======================================================
+           VIEW 2: WEATHER & AGRO FORECAST SCREEN (PHASE 3)
+           ======================================================= -->
+      <section id="view-weather" class="view-screen">
+        <div class="view-header-bar">
+          <button type="button" class="back-btn" data-back-home aria-label="Back">◀</button>
+          <div class="view-title-group">
+            <h2 data-i18n="weatherHeader">Hyperlocal Agro-Weather</h2>
+            <p>7-Day agricultural forecast & seasonal monsoon outlook</p>
+          </div>
+        </div>
+
+        <!-- District Location Selector -->
+        <div class="district-select-wrapper">
+          <span style="font-size: 1.2rem;">📍</span>
+          <label for="weatherDistrictSelect" style="font-size: 0.84rem; font-weight: 700;" data-i18n="selectDistrict">Select Agricultural Zone:</label>
+          <select id="weatherDistrictSelect" class="form-select" style="flex: 1; padding: 6px 10px; font-weight: 600;">
+            <option value="Ludhiana, Punjab" selected>Ludhiana, Punjab (गेहूं व धान क्षेत्र)</option>
+            <option value="Karnal, Haryana">Karnal, Haryana (बासमती व गेहूं)</option>
+            <option value="Nashik, Maharashtra">Nashik, Maharashtra (कांदा, द्राक्षे व सोयाबीन)</option>
+            <option value="Guntur, Andhra Pradesh">Guntur, Andhra Pradesh (మిర్చి, పత్తి & వరి)</option>
+          </select>
+        </div>
+
+        <div class="weather-hero-banner">
+          <div class="weather-primary-row">
+            <div>
+              <div class="weather-temp-large" id="weatherLiveTemp">28°C</div>
+              <div class="weather-condition-tag" id="weatherLiveCondition">⛅ Partly Cloudy</div>
+            </div>
+            <div style="font-size: 3.5rem;">🌦️</div>
+          </div>
+
+          <div id="weatherSprayStatus">
+            <!-- Injected by adapter -->
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 14px;">
+            <div>
+              <div style="font-size: 0.75rem; opacity: 0.8;" data-i18n="humidity">Humidity</div>
+              <div style="font-size: 1.1rem; font-weight: 700;" id="weatherLiveHumidity">62%</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; opacity: 0.8;" data-i18n="windSpeed">Wind Speed</div>
+              <div style="font-size: 1.1rem; font-weight: 700;" id="weatherLiveWind">7 km/h</div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; opacity: 0.8;" data-i18n="rainProbability">Rain Chance</div>
+              <div style="font-size: 1.1rem; font-weight: 700;" id="weatherLiveRain">15%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Day Daily Forecast -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <h3 class="detail-card-title">
+              <span>📅</span>
+              <span data-i18n="sevenDayForecast">7-Day Agricultural Forecast</span>
+            </h3>
+          </div>
+          <div class="forecast-days-list" id="weatherForecastList">
+            <!-- Populated dynamically with 7 days -->
+          </div>
+        </div>
+
+        <!-- Seasonal Agro-Climatic Outlook -->
+        <div class="seasonal-card" id="weatherSeasonalOutlookCard">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <h3 style="font-size: 1.2rem; color: white;" data-i18n="seasonalOutlookTitle">Seasonal Agro-Climatic Outlook</h3>
+            <span class="card-badge" style="background: rgba(255,255,255,0.2); color: #d1fae5;">Aug – Oct 2026</span>
+          </div>
+          <p style="font-size: 0.84rem; opacity: 0.9;" data-i18n="seasonalOutlookSub">3-Month Regional Climate & Monsoon Trend</p>
+
+          <div class="seasonal-anomaly-grid">
+            <div>
+              <div style="font-size: 0.74rem; opacity: 0.85;" data-i18n="rainfallAnomaly">Rainfall Anomaly</div>
+              <div style="font-size: 1.1rem; font-weight: 800; color: #a7f3d0;" id="seasonalRainAnomaly">+8% (Normal to Above Normal)</div>
+            </div>
+            <div>
+              <div style="font-size: 0.74rem; opacity: 0.85;" data-i18n="monsoonStatus">Monsoon Status</div>
+              <div style="font-size: 1.05rem; font-weight: 700;" id="seasonalMonsoonStatus">Active Southwest Monsoon</div>
+            </div>
+          </div>
+
+          <div style="font-size: 0.82rem; font-weight: 700; color: #d1fae5; margin-top: 10px;">🌾 Regional Crop Guidance:</div>
+          <div class="seasonal-guidance-list" id="seasonalGuidanceList">
+            <!-- Injected by weatherAdapter -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           VIEW 3: SOIL HEALTH & NPK SCREEN (PHASE 3 DUAL MODE)
+           ======================================================= -->
+      <section id="view-soil" class="view-screen">
+        <div class="view-header-bar">
+          <button type="button" class="back-btn" data-back-home aria-label="Back">◀</button>
+          <div class="view-title-group">
+            <h2 data-i18n="soilHeader">Soil Health & Fertility Card</h2>
+            <p>Lab verification & Plain-Language agronomic interpretation</p>
+          </div>
+        </div>
+
+        <!-- Dual Mode Tab Switcher -->
+        <div class="soil-mode-tabs">
+          <button type="button" class="soil-tab-btn active" id="soilModeCardTab" data-soil-mode="card">
+            <span>💳</span>
+            <span data-i18n="modeSoilCard">Soil Health Card (ID Lookup)</span>
+          </button>
+          <button type="button" class="soil-tab-btn" id="soilModeManualTab" data-soil-mode="manual">
+            <span>🎚️</span>
+            <span data-i18n="modeManualEntry">Manual N-P-K & pH Sliders</span>
+          </button>
+        </div>
+
+        <!-- Mode 1: Soil Health Card ID Lookup -->
+        <div id="soilCardLookupSection" class="detail-card">
+          <div style="display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;">
+            <div class="form-group" style="flex: 1; min-width: 220px; margin-bottom: 0;">
+              <label class="form-label" for="soilCardIdInput" data-i18n="cardIdLabel">Soil Health Card ID</label>
+              <input type="text" id="soilCardIdInput" class="form-input" value="SHC-PB-2026-8942" placeholder="e.g. SHC-PB-2026-8942">
+            </div>
+            <button type="button" class="btn btn-primary" id="soilCardLookupBtn" style="padding: 10px 18px;" data-i18n="lookupBtn">
+              Fetch Lab Report
+            </button>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;" data-i18n="sampleCards">
+              Quick Sample Cards:
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;" id="sampleSoilCardPills">
+              <button type="button" class="btn btn-sm btn-secondary sample-shc-btn" data-shc-id="SHC-PB-2026-8942">PB: Ludhiana (Alluvial)</button>
+              <button type="button" class="btn btn-sm btn-secondary sample-shc-btn" data-shc-id="SHC-MH-2026-4412">MH: Nashik (Black Soil)</button>
+              <button type="button" class="btn btn-sm btn-secondary sample-shc-btn" data-shc-id="SHC-HR-2026-1093">HR: Karnal (Sandy Loam)</button>
+              <button type="button" class="btn btn-sm btn-secondary sample-shc-btn" data-shc-id="SHC-AP-2026-7721">AP: Guntur (Red Soil)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Interactive Manual NPK/pH Sliders (Hidden by default) -->
+        <div id="soilManualSlidersSection" class="detail-card" style="display: none;">
+          <div class="detail-card-header">
+            <h3 class="detail-card-title">
+              <span>🎚️</span>
+              <span data-i18n="adjustSliders">Adjust Nutrient Values (kg/ha):</span>
+            </h3>
+          </div>
+
+          <!-- Nitrogen Slider -->
+          <div class="manual-slider-group">
+            <div class="slider-header-row">
+              <label class="form-label" for="sliderNitrogen" style="margin-bottom: 0;" data-i18n="nitrogen">Nitrogen (N)</label>
+              <span class="slider-val-badge" id="badgeSliderN">240 kg/ha</span>
+            </div>
+            <input type="range" id="sliderNitrogen" class="custom-range-slider" min="50" max="500" value="240" step="10">
+          </div>
+
+          <!-- Phosphorus Slider -->
+          <div class="manual-slider-group">
+            <div class="slider-header-row">
+              <label class="form-label" for="sliderPhosphorus" style="margin-bottom: 0;" data-i18n="phosphorus">Phosphorus (P)</label>
+              <span class="slider-val-badge" id="badgeSliderP">24 kg/ha</span>
+            </div>
+            <input type="range" id="sliderPhosphorus" class="custom-range-slider" min="5" max="60" value="24" step="1">
+          </div>
+
+          <!-- Potassium Slider -->
+          <div class="manual-slider-group">
+            <div class="slider-header-row">
+              <label class="form-label" for="sliderPotassium" style="margin-bottom: 0;" data-i18n="potassium">Potassium (K)</label>
+              <span class="slider-val-badge" id="badgeSliderK">185 kg/ha</span>
+            </div>
+            <input type="range" id="sliderPotassium" class="custom-range-slider" min="50" max="400" value="185" step="5">
+          </div>
+
+          <!-- pH Slider -->
+          <div class="manual-slider-group">
+            <div class="slider-header-row">
+              <label class="form-label" for="sliderPH" style="margin-bottom: 0;" data-i18n="phValue">Soil pH</label>
+              <span class="slider-val-badge" id="badgeSliderPH">6.8 (Neutral)</span>
+            </div>
+            <input type="range" id="sliderPH" class="custom-range-slider" min="4.0" max="9.5" value="6.8" step="0.1">
+          </div>
+        </div>
+
+        <!-- Plain-Language Farmer Interpretation Box -->
+        <div class="plain-interpretation-box" id="soilPlainLanguageBox">
+          <div class="plain-interpretation-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 1.4rem;">🌾</span>
+              <span style="font-weight: 800; font-size: 0.95rem; color: #064e3b;" data-i18n="plainLanguageTitle">Plain-Language Farmer Interpretation</span>
+            </div>
+            <button type="button" class="speak-advice-btn" id="speakSoilAdviceBtn">
+              <span>🔊</span>
+              <span data-i18n="listenToAdvice">Listen to Advice</span>
+            </button>
+          </div>
+          <div class="plain-interpretation-text" id="soilPlainSummaryText">
+            <!-- Dynamically populated plain language text -->
+          </div>
+        </div>
+
+        <!-- NPK Nutrient Progress Bars -->
+        <div class="npk-grid">
+          <div class="npk-card">
+            <div class="npk-header">
+              <span class="npk-name" data-i18n="nitrogen">Nitrogen (N)</span>
+              <span class="npk-status-pill status-deficient" id="soilNStatusPill">Deficient</span>
+            </div>
+            <div class="npk-progress-track">
+              <div class="npk-progress-fill n-fill" id="soilNFill" style="width: 58%;"></div>
+            </div>
+            <div style="font-size: 0.82rem; font-weight: 700; margin-top: 4px;" id="soilNValue">240 kg/ha (Target: 280-450)</div>
+          </div>
+
+          <div class="npk-card">
+            <div class="npk-header">
+              <span class="npk-name" data-i18n="phosphorus">Phosphorus (P)</span>
+              <span class="npk-status-pill status-optimal" id="soilPStatusPill">Optimal</span>
+            </div>
+            <div class="npk-progress-track">
+              <div class="npk-progress-fill p-fill" id="soilPFill" style="width: 78%;"></div>
+            </div>
+            <div style="font-size: 0.82rem; font-weight: 700; margin-top: 4px;" id="soilPValue">24 kg/ha (Target: 18-35)</div>
+          </div>
+
+          <div class="npk-card">
+            <div class="npk-header">
+              <span class="npk-name" data-i18n="potassium">Potassium (K)</span>
+              <span class="npk-status-pill status-optimal" id="soilKStatusPill">Optimal</span>
+            </div>
+            <div class="npk-progress-track">
+              <div class="npk-progress-fill k-fill" id="soilKFill" style="width: 82%;"></div>
+            </div>
+            <div style="font-size: 0.82rem; font-weight: 700; margin-top: 4px;" id="soilKValue">185 kg/ha (Target: 150-280)</div>
+          </div>
+        </div>
+
+        <!-- Soil pH and Organic Carbon -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <h3 class="detail-card-title">
+              <span>⚖️</span>
+              <span>Chemical & Soil Indicators</span>
+            </h3>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+            <div style="background: var(--bg-app); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <div style="font-size: 0.78rem; color: var(--text-secondary);" data-i18n="phValue">Soil pH</div>
+              <div style="font-size: 1.25rem; font-weight: 800; color: #047857;" id="soilPhValue">6.8 (Neutral - Ideal)</div>
+              <p style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 4px;" id="soilPhAdvice">Optimal nutrient uptake range</p>
+            </div>
+
+            <div style="background: var(--bg-app); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <div style="font-size: 0.78rem; color: var(--text-secondary);" data-i18n="organicCarbon">Organic Carbon</div>
+              <div style="font-size: 1.25rem; font-weight: 800; color: #b45309;" id="soilOcValue">0.68% (Medium)</div>
+              <p style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 4px;">Green manure incorporation advised</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fertilizer Dosage Table -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <h3 class="detail-card-title">
+              <span>📋</span>
+              <span data-i18n="fertilizerRecommendation">Recommended Fertilizer Prescription</span>
+            </h3>
+          </div>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border-subtle); color: var(--text-secondary);">
+                  <th style="padding: 10px 8px;">Fertilizer</th>
+                  <th style="padding: 10px 8px;">Recommended Dose</th>
+                  <th style="padding: 10px 8px;">Application Split</th>
+                </tr>
+              </thead>
+              <tbody id="fertilizerPlanBody">
+                <!-- Injected by adapter -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           VIEW 4: SMART IRRIGATION SCREEN (PHASE 4 RULES ENGINE)
+           ======================================================= -->
+      <section id="view-irrigation" class="view-screen">
+        <div class="view-header-bar">
+          <button type="button" class="back-btn" data-back-home aria-label="Back">◀</button>
+          <div class="view-title-group">
+            <h2 data-i18n="irrigationHeader">Smart Irrigation & Water Management</h2>
+            <p>Agronomic Rules Engine: Crop + Stage + Moisture + Rain Forecast</p>
+          </div>
+        </div>
+
+        <!-- 1. Crop Selector Bar -->
+        <div class="crop-selector-bar">
+          <span style="font-size: 1.4rem;">🌾</span>
+          <div style="flex: 1;">
+            <label for="irrigationCropSelect" style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);" data-i18n="selectCropLabel">
+              Select Field Crop:
+            </label>
+            <select id="irrigationCropSelect" class="form-select" style="width: 100%; font-weight: 700; padding: 6px 10px; margin-top: 4px;">
+              <option value="wheat" selected>🌾 Wheat (गेहूं / ਕਣਕ)</option>
+              <option value="rice">🌱 Rice / Paddy (धान / ਝੋਨਾ)</option>
+              <option value="cotton">☁️ Cotton (कपास / ਨਰਮਾ)</option>
+              <option value="sugarcane">🎋 Sugarcane (गन्ना / ਕਮਾਦ)</option>
+              <option value="mustard">🌼 Mustard (सरसों / ਸਰ੍ਹੋਂ)</option>
+              <option value="tomato">🍅 Tomato (टमाटर / ਟਮਾਟਰ)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 2. Growth Stage Pills Selector -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <h3 class="detail-card-title">
+              <span>🌱</span>
+              <span data-i18n="selectStageLabel">Select Crop Growth Stage:</span>
+            </h3>
+          </div>
+          <div class="stages-chip-list" id="irrigationStagePillsList">
+            <!-- Dynamically injected per selected crop -->
+          </div>
+        </div>
+
+        <!-- 3. Interactive Soil Moisture & Rain Simulator -->
+        <div class="detail-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h3 class="detail-card-title" style="margin-bottom: 0;">
+              <span>💧</span>
+              <span data-i18n="moistureSimulatorLabel">Live Soil Moisture Simulator:</span>
+            </h3>
+            <span class="slider-val-badge" id="badgeMoistureVal" style="background: #e0f2fe; color: #0369a1; font-size: 1rem;">36%</span>
+          </div>
+
+          <input type="range" id="sliderIrrigationMoisture" class="custom-range-slider" min="15" max="75" value="36" step="1">
+
+          <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-secondary); margin-top: 6px;">
+            <span>Dry / Wilting (15%)</span>
+            <span>Critical Deficit (35-45%)</span>
+            <span>Field Capacity (65-75%)</span>
+          </div>
+
+          <!-- Rain Forecast Simulator -->
+          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);" data-i18n="rainForecastScenario">
+              Rainfall Forecast Condition:
+            </div>
+            <div class="rain-scenario-toggle">
+              <button type="button" class="rain-toggle-btn active" id="rainScenarioClearBtn">
+                <span data-i18n="rainScenarioClear">☀️ Clear Weather (0 mm Rain)</span>
+              </button>
+              <button type="button" class="rain-toggle-btn" id="rainScenarioHeavyBtn">
+                <span data-i18n="rainScenarioRain">🌧️ Heavy Rain Alert (25 mm Rain)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Rules Engine Output Recommendation Card -->
+        <div class="irrigation-prescription-card status-urgent" id="irrigationPrescriptionCard">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <span class="card-badge" style="background: rgba(0,0,0,0.08); font-size: 0.78rem;" id="prescCropStageBadge">
+                Wheat • Crown Root Initiation (CRI)
+              </span>
+              <h3 style="font-size: 1.25rem; margin-top: 4px;" id="prescStatusTitle">
+                🚨 Urgent Irrigation Required (अति आवश्यक)
+              </h3>
+            </div>
+            <button type="button" class="speak-advice-btn" id="speakIrrigationAdviceBtn">
+              <span>🔊</span>
+              <span data-i18n="listenIrrigationAdvice">Listen to Advice</span>
+            </button>
+          </div>
+
+          <!-- Plain-Language Summary Box -->
+          <div style="background: rgba(255,255,255,0.7); border-radius: var(--radius-lg); padding: 14px; margin: 14px 0; border: 1px solid rgba(0,0,0,0.08);">
+            <div style="font-weight: 700; font-size: 0.84rem; color: var(--primary-900); margin-bottom: 4px;">
+              🌾 Agronomic Prescription:
+            </div>
+            <p style="font-size: 0.95rem; font-weight: 600; line-height: 1.5;" id="prescPlainSummary">
+              <!-- Dynamically populated -->
+            </p>
+          </div>
+
+          <!-- Prescription Metrics Grid -->
+          <div class="prescription-metrics-grid">
+            <div class="metric-pill-box">
+              <div class="metric-pill-label" data-i18n="runDurationLabel">Run Duration</div>
+              <div class="metric-pill-val" id="prescRunDuration">45 mins</div>
+            </div>
+            <div class="metric-pill-box">
+              <div class="metric-pill-label" data-i18n="waterVolumeLabel">Water Volume</div>
+              <div class="metric-pill-val" id="prescWaterVolume">18,500 L/acre</div>
+            </div>
+            <div class="metric-pill-box">
+              <div class="metric-pill-label" data-i18n="waterRequirement">Daily ETc Need</div>
+              <div class="metric-pill-val" id="prescWaterNeed">3.1 mm/day</div>
+            </div>
+            <div class="metric-pill-box">
+              <div class="metric-pill-label" data-i18n="optimalTimingLabel">Optimal Window</div>
+              <div class="metric-pill-val" style="font-size: 0.92rem;" id="prescWindow">05:30 AM – 08:30 AM</div>
+            </div>
+          </div>
+
+          <!-- Growth Stage Agronomic Rationale -->
+          <div class="stage-rationale-box">
+            <span style="font-weight: 700;">🌱 Stage Impact: </span>
+            <span id="prescStageRationale">
+              Crown Root Initiation is the single most critical moisture stage. Water stress at CRI restricts tillering and reduces grain yield by up to 35%.
+            </span>
+          </div>
+        </div>
+
+        <!-- 5. 3-Tier Depth Sensors -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <h3 class="detail-card-title">
+              <span>📡</span>
+              <span>Root Zone Depth Probes & Telemetry</span>
+            </h3>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+            <div style="background: var(--bg-app); border: 1px solid var(--border-subtle); padding: 12px; border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">Topsoil (15 cm)</div>
+              <div style="font-weight: 800; font-size: 1.1rem; color: #b45309;" id="probe15Val">32% • Drying</div>
+            </div>
+            <div style="background: var(--bg-app); border: 1px solid var(--border-subtle); padding: 12px; border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">Root Zone (30 cm)</div>
+              <div style="font-weight: 800; font-size: 1.1rem; color: #047857;" id="probe30Val">36% • Active Zone</div>
+            </div>
+            <div style="background: var(--bg-app); border: 1px solid var(--border-subtle); padding: 12px; border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">Subsoil (60 cm)</div>
+              <div style="font-weight: 800; font-size: 1.1rem; color: #0284c7;" id="probe60Val">48% • Adequate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. IoT Smart Pump Controller Card -->
+        <div class="detail-card" style="border-left: 4px solid var(--primary-600);">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+            <div>
+              <h3 style="font-size: 1rem; margin-bottom: 2px;" data-i18n="pumpAutomationTitle">IoT Smart Pump Controller</h3>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">Automated drip solenoid & solar frequency inverter</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px;">
+              <span class="card-badge" style="background: #dcfce7; color: #166534;" id="pumpStateBadge">READY TO PUMP</span>
+              <span style="font-size: 0.82rem; font-weight: 700; color: var(--primary-800);" id="pumpPressure">2.5 bar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. 7-Day Water Management Plan -->
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <h3 class="detail-card-title">
+              <span>🗓️</span>
+              <span data-i18n="weeklyScheduleTitle">7-Day Crop Water Budgeting Schedule</span>
+            </h3>
+          </div>
+          <div class="irrigation-timeline" id="irrigationScheduleList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           VIEW 5: CROP DISEASE DETECTION SCREEN (PHASE 5)
+           ======================================================= -->
+      <section id="view-disease" class="view-screen">
+        <div class="view-header-bar">
+          <button type="button" class="back-btn" data-back-home aria-label="Back">◀</button>
+          <div class="view-title-group">
+            <h2 data-i18n="diseaseHeader">AI Crop Disease Pathology Scanner</h2>
+            <p>Computer vision diagnosis, symptom analysis & drone treatment booking</p>
+          </div>
+        </div>
+
+        <!-- Hidden Real Photo File Input (Supports Device Camera) -->
+        <input type="file" id="diseasePhotoFileInput" accept="image/*" capture="environment" style="display: none;">
+
+        <!-- Interactive Leaf Photo Upload / Camera Area -->
+        <div class="disease-scan-area photo-upload-container" id="diseaseScanUploadArea">
+          <div class="scanning-laser-beam" id="scanningLaserBeam"></div>
+          <div style="font-size: 2.8rem; margin-bottom: 6px;">📸</div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-900);" data-i18n="uploadLeafPhoto">Take or Upload Leaf Photo</h3>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px;">
+            Click to take photo with camera or choose from gallery for instant AI analysis
+          </p>
+          <img src="" alt="Uploaded leaf preview" class="uploaded-leaf-preview" id="uploadedLeafPreview">
+        </div>
+
+        <!-- Sample Diseased Leaves Quick Test Gallery -->
+        <div style="margin-top: 14px;">
+          <div style="font-weight: 700; font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 6px;" data-i18n="orSelectSample">
+            Or Select a Sample Diseased Leaf Below:
+          </div>
+          <div class="sample-leaves-gallery" id="sampleLeavesGallery">
+            <!-- Dynamically populated with 6 crop samples -->
+          </div>
+        </div>
+
+        <!-- AI Diagnostic Report Output -->
+        <div id="diseaseDiagnosticResult">
+          <!-- Injected dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- =======================================================
+           VIEW 6: PESTICIDE & AGROCHEMICAL CATALOG SCREEN (PHASE 6)
+           ======================================================= -->
+      <section id="view-pesticide" class="view-screen">
+        <div class="view-header-bar">
+          <button type="button" class="back-btn" data-back-home aria-label="Back">◀</button>
+          <div class="view-title-group">
+            <h2 data-i18n="pesticideHeader">Agrochemical Catalog & Drone Booking</h2>
+            <p>18+ CIB&RC registered fungicides, insecticides, bio-agents & drone pilots</p>
+          </div>
+        </div>
+
+        <!-- Regulatory Notice Banner (Insecticides Act 1968) -->
+        <div class="regulatory-notice-banner">
+          <span style="font-size: 1.2rem;">⚖️</span>
+          <span data-i18n="regulatoryNotice">
+            Regulatory Notice: Commercial agrochemical sales are fulfilled strictly via verified, state-licensed agricultural input dealers in compliance with the Insecticides Act (1968).
+          </span>
+        </div>
+
+        <!-- Search Bar & Filters -->
+        <div class="catalog-search-box">
+          <input type="text" id="catalogSearchInput" class="catalog-search-input" placeholder="Search 18+ pesticides, fungicides, brands (e.g. Tilt, Coragen, Neem)..." data-i18n-placeholder="searchCatalogPlaceholder">
+          <button type="button" class="btn btn-primary" id="openCartDrawerBtn" style="padding: 0 16px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+            <span>🛒</span>
+            <span data-i18n="cartTitle">Cart</span>
+            <span id="catalogCartBadge" style="background: #ef4444; color: white; padding: 2px 6px; border-radius: 999px; font-size: 0.72rem;">0</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Chips Bar -->
+        <div class="catalog-categories-bar" id="categoryChipsBar">
+          <button type="button" class="category-chip-btn active" data-category="all" data-i18n="categoryAll">All Products (18)</button>
+          <button type="button" class="category-chip-btn" data-category="fungicide" data-i18n="categoryFungicide">Fungicides (7)</button>
+          <button type="button" class="category-chip-btn" data-category="insecticide" data-i18n="categoryInsecticide">Insecticides (6)</button>
+          <button type="button" class="category-chip-btn" data-category="bio" data-i18n="categoryBio">Bio-Organic (3)</button>
+          <button type="button" class="category-chip-btn" data-category="bactericide" data-i18n="categoryBactericide">Bactericides (2)</button>
+        </div>
+
+        <!-- Products Catalog Grid -->
+        <div class="products-catalog-grid" id="productsCatalogGrid">
+          <!-- Injected dynamically by app.js -->
+        </div>
+
+        <!-- Kisan Drone Spraying Service Booking Card -->
+        <div class="detail-card" style="margin-top: 16px; border-top: 4px solid #047857;">
+          <div class="detail-card-header">
+            <h3 class="detail-card-title">
+              <span>🚁</span>
+              <span>Standalone Kisan Drone Pilot Scheduling</span>
+            </h3>
+            <span class="card-badge" style="background: #dcfce7; color: #166534;">8 Pilots Online</span>
+          </div>
+
+          <form id="pesticideBookingForm">
+            <div class="booking-form-grid">
+              <!-- Acreage Input -->
+              <div class="form-group">
+                <label class="form-label" for="pesticideAcreageInput" data-i18n="selectAcreage">Select Field Area (Acres)</label>
+                <input type="number" id="pesticideAcreageInput" class="form-input" min="1" max="100" value="5" required>
+              </div>
+
+              <!-- Treatment Category -->
+              <div class="form-group">
+                <label class="form-label" for="pesticideTypeSelect" data-i18n="treatmentType">Formulation Category</label>
+                <select id="pesticideTypeSelect" class="form-select">
+                  <option value="chemical" data-i18n="chemical">Chemical Insecticide / Fungicide</option>
+                  <option value="bio" data-i18n="bioOrganic">Bio-Organic / Neem Oil Extract</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Spraying Method Selection -->
+            <div class="form-group" style="margin-top: 10px;">
+              <label class="form-label" data-i18n="sprayMethod">Spraying Method</label>
+              <div class="spray-type-selector">
+                <div class="spray-option-card active" id="methodDroneBtn">
+                  <div style="font-size: 1.8rem; margin-bottom: 4px;">🚁</div>
+                  <div style="font-weight: 700; font-size: 0.95rem;" data-i18n="droneSpray">Kisan Drone</div>
+                  <div style="font-size: 0.76rem; color: var(--text-secondary);">₹450 / acre • Ultra-Low Volume</div>
+                </div>
+
+                <div class="spray-option-card" id="methodTractorBtn">
+                  <div style="font-size: 1.8rem; margin-bottom: 4px;">🚜</div>
+                  <div style="font-weight: 700; font-size: 0.95rem;" data-i18n="tractorSpray">Tractor Boom</div>
+                  <div style="font-size: 0.76rem; color: var(--text-secondary);">₹350 / acre • High Volume</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Price Breakdown Summary -->
+            <div class="price-summary-box">
+              <div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);" data-i18n="estimatedCost">Estimated Service Cost</div>
+                <div class="price-total" id="pesticideTotalPrice">₹2,650</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.78rem; color: var(--text-secondary);" id="pesticideDurationEst">40 mins approx.</div>
+                <span class="card-badge" style="background: #dcfce7; color: #15803d;">DGCA Pilot Ready</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="padding: 14px;">
+              <span>🚁</span>
+              <span data-i18n="confirmBooking">Confirm & Schedule Pilot</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           VIEW 8: ORDER & SPRAYING HISTORY SCREEN (PHASE 6)
+           ======================================================= -->
+      <section id="view-orders" class="view-screen">
+        <div class="view-header-bar">
+          <button type="button" class="back-btn" data-back-home aria-label="Back">◀</button>
+          <div class="view-title-group">
+            <h2 data-i18n="ordersHeader">AgriSmart Order & Spraying History</h2>
+            <p>Track agrochemical deliveries, drone logs & re-order supplies</p>
+          </div>
+        </div>
+
+        <!-- Orders List Container -->
+        <div class="orders-history-list" id="orderHistoryList">
+          <!-- Injected dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- =======================================================
+           VIEW 7: FARMER PROFILE SCREEN
+           ======================================================= -->
+      <section id="view-profile" class="view-screen">
+        <div class="view-header-bar">
+          <button type="button" class="back-btn" data-back-home aria-label="Back">◀</button>
+          <div class="view-title-group">
+            <h2 data-i18n="profile">Farmer Profile</h2>
+            <p>Manage contact info, farm location & crop portfolio</p>
+          </div>
+        </div>
+
+        <div class="profile-hero">
+          <div class="profile-avatar-large">R</div>
+          <div class="profile-details">
+            <h3 id="profileHeroName">Ramesh Patel</h3>
+            <p id="profileHeroContact">+91 98765 43210 • Samrala, Ludhiana</p>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <form id="profileForm">
+            
+            <div class="form-group">
+              <label class="form-label" for="profileNameInput" data-i18n="farmerName">Farmer Name</label>
+              <input type="text" id="profileNameInput" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="profilePhoneInput" data-i18n="phone">Phone Number</label>
+              <input type="tel" id="profilePhoneInput" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="profileLocationInput" data-i18n="location">Location (Village, District, State)</label>
+              <input type="text" id="profileLocationInput" class="form-input" required>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div class="form-group">
+                <label class="form-label" for="profileFarmSizeInput" data-i18n="farmSize">Farm Size (Acres)</label>
+                <input type="number" id="profileFarmSizeInput" class="form-input" step="0.5" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="profileSoilSelect" data-i18n="soilType">Soil Type</label>
+                <select id="profileSoilSelect" class="form-select">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+            </div>
+
+            <!-- Crops Portfolio Multi-Select Tags -->
+            <div class="form-group" style="margin-top: 10px;">
+              <label class="form-label" data-i18n="activeCrops">Crops Grown (Click to Toggle)</label>
+              <div class="chips-container" id="profileCropsChips">
+                <!-- Injected by profileService -->
+              </div>
+            </div>
+
+            <div style="margin-top: 24px; display: flex; gap: 10px;">
+              <button type="submit" class="btn btn-primary" style="flex: 1;">
+                <span>💾</span>
+                <span data-i18n="saveChanges">Save Changes</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="logoutBtn" style="color: #ef4444;" data-i18n="logout">
+                Log Out
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =======================================================
+         MODAL 1: MOCK OTP LOGIN MODAL
+         ======================================================= -->
+    <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <span>🌾</span>
+            <span data-i18n="loginTitle">Farmer Login via OTP</span>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal="loginModal" aria-label="Close">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 16px;" data-i18n="loginSubtitle">
+            Enter your 10-digit mobile number to receive a secure login code
+          </p>
+
+          <!-- Step 1: Phone Input -->
+          <div id="phoneInputGroup">
+            <div class="form-group">
+              <label class="form-label" for="loginPhoneInput" data-i18n="phone">Mobile Number</label>
+              <input type="tel" id="loginPhoneInput" class="form-input" placeholder="9876543210" value="9876543210" maxlength="10">
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="requestOtpBtn" data-i18n="sendOtp">
+              Send OTP Code
+            </button>
+          </div>
+
+          <!-- Simulated SMS Preview Bubble -->
+          <div class="sms-preview-bubble" id="smsPreviewBubble" style="display: none;">
+            <span style="font-size: 1.4rem;">💬</span>
+            <div>
+              <div style="font-weight: 700;">AgriSmart OTP: <span id="generatedOtpCode">482910</span></div>
+              <div style="font-size: 0.74rem;" data-i18n="mockOtpNotice">Demo Code: Click here to auto-fill OTP</div>
+            </div>
+          </div>
+
+          <!-- Step 2: 6 Digit OTP Entry -->
+          <div id="otpInputGroup" style="display: none;">
+            <div style="text-align: center; margin-bottom: 8px;">
+              <span style="font-size: 0.84rem; font-weight: 600;" data-i18n="enterOtp">Enter 6-Digit OTP</span>
+            </div>
+            
+            <div class="otp-container">
+              <input type="text" maxlength="1" class="otp-digit-input" autofocus>
+              <input type="text" maxlength="1" class="otp-digit-input">
+              <input type="text" maxlength="1" class="otp-digit-input">
+              <input type="text" maxlength="1" class="otp-digit-input">
+              <input type="text" maxlength="1" class="otp-digit-input">
+              <input type="text" maxlength="1" class="otp-digit-input">
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="verifyOtpBtn" data-i18n="verifyOtp">
+              Verify & Continue
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         MODAL 2: LANGUAGE SELECTOR MODAL
+         ======================================================= -->
+    <div class="modal-backdrop" id="langModal" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <span>🌐</span>
+            <span data-i18n="selectLanguage">Select Language / भाषा चुनें</span>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal="langModal" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 10px;">
+          <button type="button" class="btn btn-secondary lang-option-btn" data-lang="en" style="justify-content: flex-start; padding: 14px;">
+            <span style="font-size: 1.4rem;">🇬🇧</span>
+            <span style="font-weight: 700; margin-left: 8px;">English</span>
+          </button>
+          <button type="button" class="btn btn-secondary lang-option-btn" data-lang="hi" style="justify-content: flex-start; padding: 14px;">
+            <span style="font-size: 1.4rem;">🇮🇳</span>
+            <span style="font-weight: 700; margin-left: 8px;">हिंदी (Hindi)</span>
+          </button>
+          <button type="button" class="btn btn-secondary lang-option-btn" data-lang="pa" style="justify-content: flex-start; padding: 14px;">
+            <span style="font-size: 1.4rem;">🌾</span>
+            <span style="font-weight: 700; margin-left: 8px;">ਪੰਜਾਬੀ (Punjabi)</span>
+          </button>
+          <button type="button" class="btn btn-secondary lang-option-btn" data-lang="mr" style="justify-content: flex-start; padding: 14px;">
+            <span style="font-size: 1.4rem;">🚩</span>
+            <span style="font-weight: 700; margin-left: 8px;">मराठी (Marathi)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         MODAL 3: BOOKING CONFIRMATION MODAL
+         ======================================================= -->
+    <!-- =======================================================
+         MODAL 5: SHOPPING CART & CHECKOUT DRAWER (PHASE 6)
+         ======================================================= -->
+    <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true">
+      <div class="modal-card" style="max-width: 500px;">
+        <div class="modal-header">
+          <div class="modal-title">
+            <span>🛒</span>
+            <span data-i18n="cartTitle">Farmer Shopping Cart</span>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal="cartModal" aria-label="Close">✕</button>
+        </div>
+
+        <div class="modal-body" style="padding: 16px 20px;">
+          <!-- Cart Items List -->
+          <div class="cart-items-list" id="cartModalItemsList">
+            <!-- Dynamically injected by app.js -->
+          </div>
+
+          <!-- Add Kisan Drone Spraying Service Add-On -->
+          <div class="drone-addon-box">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <input type="checkbox" id="droneServiceAddonCheckbox" style="width: 18px; height: 18px; accent-color: #047857; cursor: pointer;">
+                <label for="droneServiceAddonCheckbox" style="font-weight: 700; font-size: 0.88rem; color: #065f46; cursor: pointer;" data-i18n="droneSprayAddon">
+                  Add Kisan Drone Spraying Service
+                </label>
+              </div>
+              <span style="font-weight: 800; font-size: 0.85rem; color: #047857;">₹450 / acre</span>
+            </div>
+            <div style="font-size: 0.76rem; color: #047857; margin-top: 4px;" data-i18n="droneSprayAddonDesc">
+              Ultra-low volume precision spraying by DGCA certified pilots
+            </div>
+            <div id="droneAcreageInputRow" style="display: none; margin-top: 10px; align-items: center; gap: 10px;">
+              <label for="cartDroneAcreage" style="font-size: 0.8rem; font-weight: 600;">Field Size:</label>
+              <input type="number" id="cartDroneAcreage" class="form-input" min="1" max="50" value="5" style="width: 80px; padding: 4px 8px;">
+              <span style="font-size: 0.8rem; color: var(--text-secondary);">Acres</span>
+            </div>
+          </div>
+
+          <!-- Order Cost Summary Breakdown -->
+          <div class="order-summary-box">
+            <div class="summary-line">
+              <span data-i18n="itemSubtotal">Products Subtotal</span>
+              <span id="summaryItemsSubtotal">₹0</span>
+            </div>
+            <div class="summary-line" id="summaryDroneCostRow" style="display: none;">
+              <span>Kisan Drone Pilot Service</span>
+              <span id="summaryDroneCostVal">₹0</span>
+            </div>
+            <div class="summary-line">
+              <span data-i18n="deliveryFee">Dealer Delivery</span>
+              <span id="summaryDeliveryFee" style="color: #10b981; font-weight: 700;">FREE</span>
+            </div>
+            <div class="summary-line">
+              <span>Agri GST (5%)</span>
+              <span id="summaryGstVal">₹0</span>
+            </div>
+            <div class="summary-total-line">
+              <span data-i18n="grandTotal">Grand Total</span>
+              <span id="summaryGrandTotal">₹0</span>
+            </div>
+          </div>
+
+          <!-- Payment Method Selection -->
+          <div style="margin-top: 16px;">
+            <div style="font-weight: 800; font-size: 0.88rem; margin-bottom: 8px;" data-i18n="paymentMethod">Select Payment Method:</div>
+            <div class="payment-methods-grid">
+              <div class="payment-method-card active" id="payOptionCod">
+                <div style="font-size: 1.4rem;">💵</div>
+                <div style="font-weight: 800; font-size: 0.85rem;" data-i18n="payCod">Cash on Delivery (COD)</div>
+                <div style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px;">Pay upon delivery at farm</div>
+              </div>
+
+              <div class="payment-method-card" id="payOptionUpi">
+                <div style="font-size: 1.4rem;">📱</div>
+                <div style="font-weight: 800; font-size: 0.85rem;" data-i18n="payUpi">Instant UPI (0 Fee)</div>
+                <div style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px;">Google Pay / PhonePe / Paytm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="padding: 12px 20px;">
+          <button type="button" class="btn btn-secondary" data-close-modal="cartModal" data-i18n="cancel">
+            Close
+          </button>
+          <button type="button" class="btn btn-primary" id="checkoutSubmitBtn" style="padding: 12px 20px; font-weight: 800; flex: 1;">
+            <span data-i18n="confirmCodBtn">Confirm Cash on Delivery</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         MODAL 6: MOCK UPI PAYMENT GATEWAY MODAL (PHASE 6)
+         ======================================================= -->
+    <div class="modal-backdrop" id="mockUpiModal" role="dialog" aria-modal="true">
+      <div class="modal-card" style="max-width: 440px;">
+        <div class="modal-header" style="background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%); color: white;">
+          <div class="modal-title" style="color: white;">
+            <span>📱</span>
+            <span>AgriSmart Instant UPI Gateway</span>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal="mockUpiModal" style="color: white; background: rgba(255,255,255,0.2);" aria-label="Close">✕</button>
+        </div>
+
+        <div class="modal-body" style="text-align: center; padding: 20px;">
+          <div style="font-size: 0.82rem; color: var(--text-secondary);">Paying to: <b>AgriSmart Verified Input Retailer</b></div>
+          <div style="font-size: 1.8rem; font-weight: 900; color: #1e3a8a; margin: 6px 0;" id="upiPayAmountDisplay">₹1,360</div>
+
+          <!-- UPI Apps Grid -->
+          <div class="upi-apps-grid">
+            <button type="button" class="upi-app-btn active" data-upi-app="gpay">
+              <span style="font-size: 1.5rem;">🔵</span>
+              <span style="font-size: 0.72rem; font-weight: 700;">Google Pay</span>
+            </button>
+            <button type="button" class="upi-app-btn" data-upi-app="phonepe">
+              <span style="font-size: 1.5rem;">🟣</span>
+              <span style="font-size: 0.72rem; font-weight: 700;">PhonePe</span>
+            </button>
+            <button type="button" class="upi-app-btn" data-upi-app="paytm">
+              <span style="font-size: 1.5rem;">🔷</span>
+              <span style="font-size: 0.72rem; font-weight: 700;">Paytm</span>
+            </button>
+            <button type="button" class="upi-app-btn" data-upi-app="bhim">
+              <span style="font-size: 1.5rem;">🇮🇳</span>
+              <span style="font-size: 0.72rem; font-weight: 700;">BHIM UPI</span>
+            </button>
+          </div>
+
+          <!-- Dynamic QR Code Simulator -->
+          <div class="upi-qr-box">
+            <div style="font-size: 4rem; line-height: 1;">🏁</div>
+            <div style="font-size: 0.75rem; font-weight: 700; color: #1e40af; margin-top: 6px;">Scan with any Banking / UPI App</div>
+            <div style="font-size: 0.68rem; color: var(--text-secondary); margin-top: 2px;">VPA: agrismart.retailer@icici</div>
+          </div>
+
+          <p style="font-size: 0.78rem; color: var(--text-secondary);">
+            🔒 NPCI 256-Bit Encrypted Mock Payment Gateway Simulator
+          </p>
+        </div>
+
+        <div class="modal-footer" style="padding: 12px 20px;">
+          <button type="button" class="btn btn-secondary" data-close-modal="mockUpiModal" data-i18n="cancel">
+            Cancel
+          </button>
+          <button type="button" class="btn btn-primary" id="confirmUpiSimulationBtn" style="background: #2563eb; flex: 1; font-weight: 800;">
+            <span>⚡</span>
+            <span id="upiSubmitBtnText">Simulate UPI App Approval</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         MODAL 7: ORDER CONFIRMATION & RECEIPT MODAL (PHASE 6)
+         ======================================================= -->
+    <div class="modal-backdrop" id="orderSuccessModal" role="dialog" aria-modal="true">
+      <div class="modal-card" style="max-width: 480px; text-align: center;">
+        <div class="modal-body" style="padding: 28px 20px;">
+          <div style="font-size: 3.5rem; animation: bounce 0.6s ease;">🎉</div>
+          <h3 style="font-size: 1.4rem; color: #065f46; margin: 8px 0;" data-i18n="orderSuccessTitle">Order Successfully Placed!</h3>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5;" data-i18n="orderSuccessDesc">
+            Your agrochemical order has been routed to our verified licensed dealer in your district.
+          </p>
+
+          <div style="background: var(--bg-app); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 14px; margin: 16px 0; text-align: left;" id="orderSuccessReceiptBox">
+            <!-- Dynamic Receipt populated by app.js -->
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 18px;">
+            <button type="button" class="btn btn-secondary" style="flex: 1;" id="viewInOrderHistoryBtn" data-i18n="bookings">
+              <span>📦</span>
+              <span>View Order History</span>
+            </button>
+            <button type="button" class="btn btn-primary" style="flex: 1;" data-close-modal="orderSuccessModal" data-i18n="close">
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Action Button: Shopping Cart (Visible on catalog & home) -->
+    <button type="button" class="floating-cart-fab" id="floatingCartBtn" aria-label="View Shopping Cart" title="View Shopping Cart">
+      <span>🛒</span>
+      <span class="cart-count-badge" id="floatingCartCount">0</span>
+    </button>
+
+    <!-- Floating Action Button: Voice Assistant (Visible on every screen) -->
+    <button type="button" class="floating-mic-fab" id="floatingMicFab" aria-label="AgriVoice Assistant" title="Tap to speak with AgriVoice">
+      <span>🎙️</span>
+    </button>
+
+    <!-- =======================================================
+         MODAL 4: AGRIVOICE ASSISTANT MODAL (VOICE PIPELINE)
+         ======================================================= -->
+    <div class="modal-backdrop" id="voiceModal" role="dialog" aria-modal="true">
+      <div class="modal-card voice-modal-card">
+        
+        <!-- Header -->
+        <div class="voice-header">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="font-size: 1.6rem;">🎙️</div>
+            <div style="text-align: left;">
+              <h3 style="font-size: 1.15rem; color: white;" data-i18n="voiceTitle">AgriVoice Assistant</h3>
+              <span class="voice-status-badge" id="voiceStatusPill">Ready to Listen</span>
+            </div>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal="voiceModal" style="background: rgba(255,255,255,0.2); color: white;" aria-label="Close">✕</button>
+        </div>
+
+        <!-- Audio Visualizer Waves -->
+        <div class="audio-visualizer-container" id="voiceVisualizerWaves">
+          <canvas id="audioWaveCanvas" width="320" height="54"></canvas>
+          <div style="margin-top: 8px; display: flex; gap: 10px; align-items: center;">
+            <button type="button" class="btn btn-sm btn-primary" id="voiceMicToggleBtn">
+              <span>🎙️</span>
+              <span data-i18n="tapToSpeak">Tap to Speak</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-secondary" id="voiceReplayBtn" title="Replay Speech">
+              <span>🔊 Replay</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-time Transcript & Spoken Response -->
+        <div class="voice-dialog-flow">
+          <div class="transcript-bubble" id="voiceTranscriptText">
+            Tap the microphone or select a voice prompt below:
+          </div>
+          
+          <div class="response-bubble" id="voiceResponseText" style="display: none;">
+            <!-- Spoken assistant response inserted here -->
+          </div>
+
+          <!-- Phase 7: Contextual Direct Action Buttons -->
+          <div class="voice-context-actions-box" id="voiceContextActionsBox" style="display: none;">
+            <!-- Rendered dynamically by voicePipeline.js -->
+          </div>
+        </div>
+
+        <!-- Graceful Fallback Menu (Shown if intent is unknown) -->
+        <div class="fallback-menu-box" id="voiceFallbackMenu" style="display: none;">
+          <div style="font-weight: 700; font-size: 0.88rem; color: #b91c1c; display: flex; align-items: center; gap: 6px;">
+            <span>⚠️</span>
+            <span data-i18n="fallbackNotice">Didn't match a specific tool. Select one below:</span>
+          </div>
+          <div class="fallback-cards-list" id="voiceFallbackCards">
+            <!-- 5 one-tap fallback action buttons -->
+          </div>
+        </div>
+
+        <!-- Quick Sample Voice Prompts -->
+        <div class="quick-voice-prompts-section">
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);" data-i18n="voiceQuickSamples">
+            Quick Agricultural Voice Prompts:
+          </div>
+          <div class="quick-voice-list" id="quickVoiceSamplesList">
+            <!-- Populated dynamically by voicePipeline.js -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =======================================================
+         MODAL 5: ONBOARDING TOUR MODAL (PHASE 7)
+         ======================================================= -->
+    <div class="modal-backdrop" id="onboardingModal" role="dialog" aria-modal="true">
+      <div class="modal-card onboarding-tour-card">
+        
+        <!-- Header -->
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 16px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 1.3rem;">💡</span>
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--primary-900);" data-i18n="tourHeader">AgriSmart Interactive Farm Tour</h3>
+          </div>
+          <button type="button" class="modal-close-btn" data-close-modal="onboardingModal" aria-label="Close">✕</button>
+        </div>
+
+        <!-- Tour Step Content Container -->
+        <div class="tour-step-content-box">
+          <div class="tour-icon-large" id="tourSlideIcon">🌾</div>
+          <span class="tour-step-badge" id="tourStepBadge">Step 1 of 5</span>
+          <h2 class="tour-step-title" id="tourSlideTitle">Welcome to AgriSmart!</h2>
+          <p class="tour-step-description" id="tourSlideDesc">
+            Your all-in-one precision agriculture platform designed for Indian farmers.
+          </p>
+
+          <!-- TTS Spoken Guide Button -->
+          <div style="margin-top: 14px;">
+            <button type="button" class="btn btn-sm btn-secondary" id="tourListenBtn" style="border-radius: 999px; padding: 6px 14px; font-weight: 700;">
+              <span>🔊</span>
+              <span data-i18n="tourListenBtn">Spoken Guide</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step Indicator Dots -->
+        <div class="tour-dots-row" id="tourStepDots">
+          <!-- Populated by onboardingTour.js -->
+        </div>
+
+        <!-- Tour Footer Buttons -->
+        <div class="tour-actions-footer">
+          <button type="button" class="btn btn-secondary" id="tourSkipBtn" data-i18n="tourSkipBtn">
+            Skip Tour
+          </button>
+
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-secondary" id="tourPrevBtn" style="display: none;" data-i18n="tourPrevBtn">
+              ⬅ Back
+            </button>
+            <button type="button" class="btn btn-primary" id="tourNextBtn" data-i18n="tourNextBtn">
+              Next Step ➔
+            </button>
+            <button type="button" class="btn btn-primary" id="tourFinishBtn" style="display: none; background: #059669;" data-i18n="tourFinishBtn">
+              🚀 Start Smart Farming!
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <a href="#" class="nav-item active" data-nav-view="home">
+        <span class="nav-icon">🏠</span>
+        <span data-i18n="home">Home</span>
+      </a>
+      <a href="#" class="nav-item" data-nav-view="weather">
+        <span class="nav-icon">☀️</span>
+        <span data-i18n="advisory">Advisory</span>
+      </a>
+      <a href="#" class="nav-item" data-nav-view="pesticide">
+        <span class="nav-icon">🚁</span>
+        <span data-i18n="bookings">Bookings</span>
+      </a>
+      <a href="#" class="nav-item" data-nav-view="profile">
+        <span class="nav-icon">👤</span>
+        <span data-i18n="profile">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Main ES Module Script -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

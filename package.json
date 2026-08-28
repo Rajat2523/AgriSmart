@@ -1,0 +1,24 @@
+{
+  "name": "agrismart-farm-platform",
+  "version": "1.0.0",
+  "description": "AgriSmart — Modern Smart Agriculture Platform Scaffold (Phase 1-7)",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "preview": "node server.js"
+  },
+  "keywords": [
+    "agriculture",
+    "agritech",
+    "smart-farming",
+    "weather",
+    "soil-testing",
+    "irrigation",
+    "crop-disease-detection",
+    "pesticide-booking"
+  ],
+  "author": "AgriSmart Core Team",
+  "license": "MIT"
+}
