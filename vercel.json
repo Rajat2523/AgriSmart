@@ -1,16 +1,9 @@
 {
-  "version": 2,
-  "name": "agrismart-farm-platform",
-  "builds": [
+  "cleanUrls": true,
+  "rewrites": [
     {
-      "src": "index.html",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
+      "source": "/((?!css|js|.*\\..*).*)",
+      "destination": "/index.html"
     }
   ]
 }

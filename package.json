@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "preview": "node server.js"
+    "build": "echo 'Static build ready'"
   },
   "keywords": [
     "agriculture",
